@@ -4,64 +4,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheru Studio</title>
 <style>
-body{background:#111;color:white;font-family:sans-serif;text-align:center;margin:0;padding:10px}
-h1{color:#ffcc00}
-#box{position:relative;width:100%;max-width:400px;margin:auto;background:black;border-radius:15px;overflow:hidden}
-video{width:100%;display:block}
-#txt{position:absolute;top:20%;left:0;width:100%;font-size:32px;font-weight:900;text-shadow:3px 3px 0 #000}
-button{padding:10px 15px;margin:5px;border:none;border-radius:10px;background:#ffcc00;font-weight:bold}
-input{padding:10px;width:90%;border-radius:10px;border:none;margin:5px}
-select{padding:10px;border-radius:10px}
-.template1{color:yellow}
-.template2{color:#00e5ff}
-.template3{color:#ff0055}
-.anim1{animation:zoom 1s infinite alternate}
-.anim2{animation:upar 1s infinite alternate}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.2)}}
-@keyframes upar{from{transform:translateY(0)}to{transform:translateY(-15px)}}
-.fade{animation:fade 1s}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#000;color:#fff}
+.top{display:flex;justify-content:space-between;padding:12px;background:#111}
+.top b{color:#ffcc00;font-size:18px}
+.top button{background:#ffcc00;border:none;padding:7px 14px;border-radius:20px;font-weight:bold}
+#box{position:relative;background:#000;height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover}
+#txt{position:absolute;top:30%;width:100%;text-align:center;font-size:34px;font-weight:900;text-shadow:3px 3px 0 #000}
+.timeline{background:#1a1a1a;padding:12px}
+.timeline p{font-size:12px;color:#aaa;margin-bottom:6px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#111}
+.tool{background:#222;border-radius:12px;padding:12px 16px;text-align:center;min-width:70px}
+.tool span{font-size:22px}
+.tool p{font-size:11px;margin-top:4px}
+input{width:92%;margin:10px;padding:12px;border-radius:10px;border:none}
+.active{background:#ffcc00;color:#000}
 </style>
 </head>
 <body>
-<h1>SHERU STUDIO</h1>
-<p>Apni Personal CapCut</p>
-
-<input type="file" accept="video/*" id="vidInput"><br>
+<div class="top"><b>⚡ SHERU STUDIO</b><button>Export</button></div>
 
 <div id="box">
 <video id="v" controls></video>
-<div id="txt">SHERU BHAI VS GOKU</div>
+<div id="txt">SHERU BHAI 🔥</div>
 </div>
 
-<input type="text" id="myText" placeholder="Yahan apna text likho..." oninput="document.getElementById('txt').innerText=this.value">
+<div class="timeline"><p>◉ TIMELINE - Video yahan dikhegi</p><input type="file" accept="video/*" id="vidInput"></div>
 
-<h3>1. Templates</h3>
-<button onclick="setT('template1')">Yellow Sheru</button>
-<button onclick="setT('template2')">Blue Goku</button>
-<button onclick="setT('template3')">Red Fight</button>
+<input type="text" id="myText" placeholder="Text likho... SheruBhai Vs Goku" oninput="document.getElementById('txt').innerText=this.value">
 
-<h3>2. Animations</h3>
-<button onclick="setA('anim1')">Zoom</button>
-<button onclick="setA('anim2')">Upar Neeche</button>
-<button onclick="setA('')">Band Karo</button>
-
-<h3>3. Transition</h3>
-<select onchange="document.getElementById('box').className='fade'">
-<option>Fade</option>
-<option>Zoom</option>
-</select>
-
-<h3>4. Caption</h3>
-<input type="text" placeholder="Caption likho - SheruBhai aa gaya" oninput="document.getElementById('txt').innerText=this.value">
+<div class="row">
+<div class="tool" onclick="setT('yellow')"><span>🎨</span><p>Template</p></div>
+<div class="tool" onclick="setA()"><span>✨</span><p>Animation</p></div>
+<div class="tool"><span>🎵</span><p>Music</p></div>
+<div class="tool"><span>✂️</span><p>Trim</p></div>
+<div class="tool"><span>💬</span><p>Caption</p></div>
+<div class="tool"><span>🖼️</span><p>Filter</p></div>
+</div>
 
 <script>
 document.getElementById('vidInput').onchange=function(e){
-  var url=URL.createObjectURL(e.target.files[0]);
-  document.getElementById('v').src=url;
+ document.getElementById('v').src=URL.createObjectURL(e.target.files[0]);
 }
-function setT(c){ document.getElementById('txt').className=c; }
-function setA(a){ document.getElementById('txt').className=document.getElementById('txt').className+' '+a; }
+function setT(c){ document.getElementById('txt').style.color='yellow'; }
+function setA(){ document.getElementById('txt').style.transform='scale(1.2)'; setTimeout(()=>{document.getElementById('txt').style.transform='scale(1)'},300); }
 </script>
 </body>
 </html>
