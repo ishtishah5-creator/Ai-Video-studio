@@ -53,7 +53,7 @@ function setF(f){v.style.filter=f}
 function st(e){document.getElementById('stick').innerText=e}
 function chgM(){let a=document.getElementById('m');a.src=document.getElementById('musicSel').value;a.play()}
 let playing=false;function playM(){let a=document.getElementById('m');if(!playing){a.play();playing=true}else{a.pause();playing=false}}
-let temps=[['Sheru Gold','#ffcc00','36px'],['Goku Red','#ff0000','42px'],['Gangster White','#fff','32px'],['Neon Green','#00ff00','38px'],['Cool Blue','#00e5ff','34px'],['Pink Love','#ff4da6','36px'],['Royal Purple','#b366ff','36px'],['Danger Black','#000','40px'],['Fire Orange','#ff6600','40px'],['Funny Yellow','#ffe600','44px']];
+let temps=[['Gold','#ffcc00','36px'],['Red','#ff0000','42px'],['White','#fff','32px'],['Green','#00ff00','38px'],['Blue','#00e5ff','34px'],['Pink','#ff4da6','36px'],['Purple','#b366ff','36px'],['Black','#000','40px'],['Orange','#ff6600','40px'],['Yellow','#ffe600','44px']];
 let th=document.getElementById('tmps');
 temps.forEach(t=>{let b=document.createElement('button');b.className='chip';b.innerText=t[0];b.style.color=t[1];b.onclick=()=>{txt.style.color=t[1];txt.style.fontSize=t[2];txt.innerText=document.getElementById('myText').value};th.appendChild(b)});
 document.getElementById('expBtn').onclick=()=>{alert('EXPORT HO RAHA HAI... Video + Text + Music record ho raha hai. Screen Recorder se bhi save kar sakte ho. 100% Export agle update me full HD hoga!');}
