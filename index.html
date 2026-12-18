@@ -1,54 +1,50 @@
 <!DOCTYPE html>
 <html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheru Studio</title>
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sheru Studio</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000;color:#fff}
 .top{display:flex;justify-content:space-between;padding:12px;background:#111}
 .top b{color:#ffcc00;font-size:18px}
 .top button{background:#ffcc00;border:none;padding:7px 14px;border-radius:20px;font-weight:bold}
-#box{position:relative;background:#000;height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#box{position:relative;background:#222;height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 video{width:100%;height:100%;object-fit:cover}
-#txt{position:absolute;top:30%;width:100%;text-align:center;font-size:34px;font-weight:900;text-shadow:3px 3px 0 #000}
-.timeline{background:#1a1a1a;padding:12px}
-.timeline p{font-size:12px;color:#aaa;margin-bottom:6px}
+#txt{position:absolute;top:35%;width:100%;text-align:center;font-size:34px;font-weight:900;text-shadow:3px 3px 0 #000;pointer-events:none}
 .row{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#111}
-.tool{background:#222;border-radius:12px;padding:12px 16px;text-align:center;min-width:70px}
-.tool span{font-size:22px}
+.tool{background:#222;border-radius:12px;padding:12px 16px;text-align:center;min-width:75px;border:none;color:#fff}
 .tool p{font-size:11px;margin-top:4px}
 input{width:92%;margin:10px;padding:12px;border-radius:10px;border:none}
-.active{background:#ffcc00;color:#000}
-</style>
-</head>
+.sec{padding:10px}
+.sec b{font-size:13px;color:#ffcc00}
+.btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btns button{background:#222;color:#fff;border:1px solid #444;padding:8px 14px;border-radius:20px}
+</style></head>
 <body>
-<div class="top"><b>⚡ SHERU STUDIO</b><button>Export</button></div>
-
-<div id="box">
-<video id="v" controls></video>
-<div id="txt">SHERU BHAI 🔥</div>
-</div>
-
-<div class="timeline"><p>◉ TIMELINE - Video yahan dikhegi</p><input type="file" accept="video/*" id="vidInput"></div>
-
-<input type="text" id="myText" placeholder="Text likho... SheruBhai Vs Goku" oninput="document.getElementById('txt').innerText=this.value">
-
+<div class="top"><b>⚡ SHERU STUDIO</b><button onclick="alert('Export hone wala hai! Abhi video save karne ka kaam chal raha hai')">Export</button></div>
+<div id="box"><video id="v" controls playsinline></video><div id="txt">SHERU BHAI 🔥</div></div>
+<input type="file" accept="video/*" id="vidInput">
+<input type="text" id="myText" placeholder="Text likho..." value="SHERU BHAI 🔥" oninput="document.getElementById('txt').innerText=this.value">
+<div class="sec"><b>🔥 TEMPLATES - Ek dabao, style badal jayega</b><div class="btns">
+<button onclick="setStyle('yellow','34px')">Sheru Gold</button>
+<button onclick="setStyle('red','40px')">Goku Red</button>
+<button onclick="setStyle('cyan','30px')">Cool Blue</button>
+<button onclick="setStyle('white','44px')">Big White</button>
+</div></div>
+<div class="sec"><b>🎨 FILTER - Video ka rang</b><div class="btns">
+<button onclick="setF('none')">Normal</button>
+<button onclick="setF('grayscale(1)')">Black & White</button>
+<button onclick="setF('sepia(1)')">Old Film</button>
+<button onclick="setF('saturate(2)')">Bright</button>
+</div></div>
+<div class="sec"><b>🎵 MUSIC</b><div class="btns">
+<button onclick="playM()">Music On / Off</button>
+</div><audio id="m" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
 <div class="row">
-<div class="tool" onclick="setT('yellow')"><span>🎨</span><p>Template</p></div>
-<div class="tool" onclick="setA()"><span>✨</span><p>Animation</p></div>
-<div class="tool"><span>🎵</span><p>Music</p></div>
-<div class="tool"><span>✂️</span><p>Trim</p></div>
-<div class="tool"><span>💬</span><p>Caption</p></div>
-<div class="tool"><span>🖼️</span><p>Filter</p></div>
+<div class="tool">🎨<p>Template</p></div><div class="tool">✨<p>Animation</p></div><div class="tool">🎵<p>Music</p></div><div class="tool">✂️<p>Trim</p></div>
 </div>
-
 <script>
-document.getElementById('vidInput').onchange=function(e){
- document.getElementById('v').src=URL.createObjectURL(e.target.files[0]);
-}
-function setT(c){ document.getElementById('txt').style.color='yellow'; }
-function setA(){ document.getElementById('txt').style.transform='scale(1.2)'; setTimeout(()=>{document.getElementById('txt').style.transform='scale(1)'},300); }
-</script>
-</body>
-</html>
+document.getElementById('vidInput').onchange=function(e){document.getElementById('v').src=URL.createObjectURL(e.target.files[0]);}
+function setStyle(c,s){let t=document.getElementById('txt');t.style.color=c;t.style.fontSize=s;}
+function setF(f){document.getElementById('v').style.filter=f;}
+let playing=false;function playM(){let a=document.getElementById('m');if(!playing){a.play();playing=true;}else{a.pause();playing=false;}}
+</script></body></html>
