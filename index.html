@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheru Studio</title>
+<style>
+body{background:#111;color:white;font-family:sans-serif;text-align:center;margin:0;padding:10px}
+h1{color:#ffcc00}
+#box{position:relative;width:100%;max-width:400px;margin:auto;background:black;border-radius:15px;overflow:hidden}
+video{width:100%;display:block}
+#txt{position:absolute;top:20%;left:0;width:100%;font-size:32px;font-weight:900;text-shadow:3px 3px 0 #000}
+button{padding:10px 15px;margin:5px;border:none;border-radius:10px;background:#ffcc00;font-weight:bold}
+input{padding:10px;width:90%;border-radius:10px;border:none;margin:5px}
+select{padding:10px;border-radius:10px}
+.template1{color:yellow}
+.template2{color:#00e5ff}
+.template3{color:#ff0055}
+.anim1{animation:zoom 1s infinite alternate}
+.anim2{animation:upar 1s infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.2)}}
+@keyframes upar{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+.fade{animation:fade 1s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<h1>SHERU STUDIO</h1>
+<p>Apni Personal CapCut</p>
+
+<input type="file" accept="video/*" id="vidInput"><br>
+
+<div id="box">
+<video id="v" controls></video>
+<div id="txt">SHERU BHAI VS GOKU</div>
+</div>
+
+<input type="text" id="myText" placeholder="Yahan apna text likho..." oninput="document.getElementById('txt').innerText=this.value">
+
+<h3>1. Templates</h3>
+<button onclick="setT('template1')">Yellow Sheru</button>
+<button onclick="setT('template2')">Blue Goku</button>
+<button onclick="setT('template3')">Red Fight</button>
+
+<h3>2. Animations</h3>
+<button onclick="setA('anim1')">Zoom</button>
+<button onclick="setA('anim2')">Upar Neeche</button>
+<button onclick="setA('')">Band Karo</button>
+
+<h3>3. Transition</h3>
+<select onchange="document.getElementById('box').className='fade'">
+<option>Fade</option>
+<option>Zoom</option>
+</select>
+
+<h3>4. Caption</h3>
+<input type="text" placeholder="Caption likho - SheruBhai aa gaya" oninput="document.getElementById('txt').innerText=this.value">
+
+<script>
+document.getElementById('vidInput').onchange=function(e){
+  var url=URL.createObjectURL(e.target.files[0]);
+  document.getElementById('v').src=url;
+}
+function setT(c){ document.getElementById('txt').className=c; }
+function setA(a){ document.getElementById('txt').className=document.getElementById('txt').className+' '+a; }
+</script>
+</body>
+</html>
